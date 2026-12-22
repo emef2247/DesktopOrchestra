@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop Orchestra — MIDI × FM Sound</title>
+<meta name="description" content="MIDIの楽器ごとにFM音源を選び、重ねて演奏するDesktop Orchestra。">
+<style>
+:root{color-scheme:dark;--bg:#10151e;--panel:#1b2533;--border:#354659;--text:#edf3fc;--muted:#aebcd0;--blue:#8bbcff;--green:#52d7bd;--gold:#ffcb76;--violet:#baa0fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,"Yu Gothic",Meiryo,sans-serif}a{color:var(--blue);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button,a{touch-action:manipulation}.wrap{max-width:1160px;margin:auto;padding:0 28px}header{border-bottom:1px solid var(--border)}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}.brand{font-weight:750;color:var(--text);text-decoration:none;letter-spacing:.03em}.switch{display:flex;gap:5px;align-items:center}.switch button{border:1px solid var(--border);color:var(--muted);background:none;border-radius:7px;padding:7px 13px;cursor:pointer}.switch button[aria-pressed=true]{background:var(--panel);color:var(--text);border-color:var(--blue)}.hero{padding:70px 0 40px;display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}.eyebrow{color:var(--green);font-size:.78rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(2.6rem,5.7vw,4.6rem);letter-spacing:-.06em;line-height:1.05;margin:12px 0 20px}.lead{font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.55;font-weight:650;margin:0 0 12px}.muted{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:9px;font-weight:700;background:var(--blue);color:#10213b;text-decoration:none}.button.secondary{color:var(--text);background:var(--panel);border:1px solid var(--border)}.map{border:1px solid var(--border);background:linear-gradient(150deg,#1c2938,#131c29);border-radius:16px;padding:24px;box-shadow:0 20px 55px #0005}.map h2{font-size:15px;letter-spacing:.05em;margin:0 0 18px;color:var(--muted)}.route{display:grid;grid-template-columns:1fr 30px 1.8fr;align-items:center;gap:7px;padding:14px 0;border-top:1px solid #ffffff14}.route strong{font-size:14px}.arrow{text-align:center;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;border:1px solid currentColor}.opl3{color:var(--gold)}.opll{color:var(--blue)}.opna{color:var(--green)}.opm{color:var(--violet)}section{padding:48px 0;border-top:1px solid var(--border)}section h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.25;margin:0 0 12px}.screenshot{margin:25px 0 0}.screenshot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}figcaption{font-size:.88rem;color:var(--muted);margin-top:9px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.card{border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:22px}.card h3{font-size:1.06rem;margin:0 0 8px}.card p{margin:0;color:var(--muted);font-size:.94rem}.step{color:var(--green);font-weight:800;font-size:.8rem;display:block;margin-bottom:10px}.credit{font-size:.9rem;color:var(--muted)}footer{padding:24px 0 36px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:800px){.hero{grid-template-columns:1fr;gap:24px;padding-top:38px}.grid{grid-template-columns:1fr}.wrap{padding:0 18px}section{padding:32px 0}.map{padding:18px}.hero h1{font-size:3.1rem}.route{grid-template-columns:1fr 22px 1.75fr}.chips{gap:4px}}@media(max-width:380px){.hero h1{font-size:2.55rem}.chip{font-size:11px;padding:2px 5px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top">Desktop Orchestra</a><div class="switch" aria-label="Language"><button id="ja" aria-pressed="true">日本語</button><button id="en" aria-pressed="false">EN</button></div></nav></header>
+<main class="wrap" id="top">
+<div class="hero">
+<div>
+<span class="eyebrow">MIDI × FM SOUND · v0.1.14</span>
+<h1>Desktop<br>Orchestra</h1>
+<div data-lang="ja"><p class="lead">楽器ごとに音源を選ぶ。<br>音色を重ねて、自分だけの響きに。</p><p class="muted">MIDIファイルを開き、OPM・OPNA・OPLL・OPL3などのFM音源で新しい演奏を楽しむアプリケーションです。</p></div>
+<div data-lang="en" hidden><p class="lead">Choose a sound chip for each instrument. Layer voices to make the sound your own.</p><p class="muted">Open a MIDI file and explore new arrangements using FM sound chips such as OPM, OPNA, OPLL and OPL3.</p></div>
+<div class="actions"><span class="button" aria-disabled="true" style="background:#26374a;color:#aed0ef"><span data-lang="ja">配布準備中</span><span data-lang="en" hidden>Release coming soon</span></span><a class="button secondary" href="#quickstart"><span data-lang="ja">使い方を見る</span><span data-lang="en" hidden>Quick start</span></a></div>
+<p class="muted" style="font-size:.88rem"><span data-lang="ja">Windows x64版 v0.1.14 の公開準備中です。公開後は <a href="https://github.com/emef2247/DesktopOrchestra/releases">GitHub Releases</a> からご案内します。</span><span data-lang="en" hidden>Windows x64 v0.1.14 is being prepared for release. Once published, files will be listed in <a href="https://github.com/emef2247/DesktopOrchestra/releases">GitHub Releases</a>.</span></p>
+</div>
+<div class="map" aria-label="Example instrument mapping">
+<h2><span data-lang="ja">音源の組み合わせ例</span><span data-lang="en" hidden>Example instrument map</span></h2>
+<div class="route"><strong>Violin</strong><span class="arrow">→</span><div class="chips"><span class="chip opl3">OPL3</span><span class="chip opll">OPLL</span><span class="chip opna">OPNA</span></div></div>
+<div class="route"><strong>Viola</strong><span class="arrow">→</span><div class="chips"><span class="chip opl3">OPL3</span><span class="chip opll">OPLL</span><span class="chip opm">OPM</span></div></div>
+<div class="route"><strong>Cello</strong><span class="arrow">→</span><div class="chips"><span class="chip opl3">OPL3</span><span class="chip opll">OPLL</span><span class="chip opm">OPM</span></div></div>
+<p class="muted" style="font-size:.85rem;margin-bottom:0"><span data-lang="ja">同じMIDIの演奏を、楽器単位でレイヤーできます。</span><span data-lang="en" hidden>Layer the same MIDI performance instrument by instrument.</span></p>
+</div>
+</div>
+<section>
+<h2><span data-lang="ja">演奏の組み合わせが、ひと目で分かる。</span><span data-lang="en" hidden>See how your instruments are layered.</span></h2>
+<p class="muted"><span data-lang="ja">Instrument Mapで楽器と音色のつながりを確認。画面上部の容量メーターで、チップごとに必要な発音チャンネル数も確認できます。</span><span data-lang="en" hidden>Instrument Map shows the connections between instruments and voices, with capacity meters for each chip.</span></p>
+<figure class="screenshot"><img src="assets/instrument-map.png" width="1919" height="1199" alt="Desktop Orchestra Instrument Map"><figcaption><span data-lang="ja">『アイネ・クライネ・ナハトムジーク』第1楽章を4種類のFM音源でレイヤーする例。</span><span data-lang="en" hidden>Eine kleine Nachtmusik, first movement, arranged across four FM chip types.</span></figcaption></figure>
+</section>
+<section id="quickstart">
+<h2><span data-lang="ja">はじめの演奏まで、3ステップ</span><span data-lang="en" hidden>Start playing in three steps</span></h2>
+<p class="muted"><span data-lang="ja">サウンドカートリッジがなくても、ソフトウェア音源で試すことができます。</span><span data-lang="en" hidden>Try software playback without any sound cartridges.</span></p>
+<div class="grid">
+<article class="card"><span class="step">01 / LIBRARY</span><h3><span data-lang="ja">音色ライブラリを準備</span><span data-lang="en" hidden>Set up the sound library</span></h3><p><span data-lang="ja">Library Managerで「Import MAmidiMEmo Samples」を選択。必要な音色データをダウンロードして設定します。</span><span data-lang="en" hidden>In Library Manager, select Import MAmidiMEmo Samples to download and configure the voice data.</span></p></article>
+<article class="card"><span class="step">02 / MIDI</span><h3><span data-lang="ja">MIDIファイルを開く</span><span data-lang="en" hidden>Open a MIDI file</span></h3><p><span data-lang="ja">「Open MIDI」でファイルを読み込みます。初期状態ではOPL3の音色が割り当てられます。</span><span data-lang="en" hidden>Choose Open MIDI. The initial instrument mapping uses OPL3 voices.</span></p></article>
+<article class="card"><span class="step">03 / PLAY</span><h3><span data-lang="ja">再生してみる</span><span data-lang="en" hidden>Listen to your arrangement</span></h3><p><span data-lang="ja">PlayerタブのPlayを押すと、ymfmによるソフトウェア音源で演奏できます。</span><span data-lang="en" hidden>Press Play in the Player tab to hear software playback powered by ymfm.</span></p></article>
+</div>
+<p><span data-lang="ja">例題：モーツァルトの</span><span data-lang="en" hidden>Example: Mozart's </span><a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=900">Eine kleine Nachtmusik (1st movement)</a> <span class="muted">— Mutopia Project</span></p>
+</section>
+<section class="credit">
+<h2><span data-lang="ja">クレジット</span><span data-lang="en" hidden>Credits</span></h2>
+<p><a href="https://github.com/110-kenichi/MAmidiMEmo">MAmidiMEmo</a> — Itoken<br><a href="https://github.com/aaronsgiles/ymfm">ymfm</a> — Aaron Giles<br><a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=900">Mutopia Project</a> — <span data-lang="ja">デモ用MIDIデータ（Public Domain）</span><span data-lang="en" hidden>Example MIDI (public domain)</span></p>
+<p><span data-lang="ja">MAmidiMEmoの音色データはアプリに同梱せず、初回設定時に取得します。Qt・FFmpegの対応ソースZIPは、Windows版と同じリリースに添付予定です。各コンポーネントのライセンス・著作権表記は配布パッケージをご確認ください。</span><span data-lang="en" hidden>MAmidiMEmo voice data is not bundled and is obtained during initial setup. The corresponding Qt and FFmpeg source archive is planned as an asset in the same release as the Windows build. See the distribution package for component license and copyright notices.</span></p>
+</section>
+</main>
+<footer><div class="wrap">Desktop Orchestra · emef2247 · <a href="https://github.com/emef2247/DesktopOrchestra">GitHub</a></div></footer>
+<script>
+function setLanguage(lang){document.documentElement.lang=lang;for(const node of document.querySelectorAll('[data-lang]'))node.hidden=node.dataset.lang!==lang;for(const button of document.querySelectorAll('.switch button'))button.setAttribute('aria-pressed',String(button.id===lang));}
+document.getElementById('ja').addEventListener('click',()=>setLanguage('ja'));document.getElementById('en').addEventListener('click',()=>setLanguage('en'));if(navigator.language&&!navigator.language.toLowerCase().startsWith('ja'))setLanguage('en');
+</script>
+</body></html>
