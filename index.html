@@ -68,7 +68,18 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}.tutorial h2{margin-top:10px
 <footer><div class="wrap">Desktop Orchestra · emef2247 · <a href="https://github.com/emef2247/DesktopOrchestra">GitHub</a></div></footer>
 <script>
 function setLanguage(lang){document.documentElement.lang=lang;for(const node of document.querySelectorAll('[data-lang]'))node.hidden=node.dataset.lang!==lang;for(const button of document.querySelectorAll('.switch button'))button.setAttribute('aria-pressed',String(button.id===lang));}
-document.getElementById('ja').addEventListener('click',()=>setLanguage('ja'));document.getElementById('en').addEventListener('click',()=>setLanguage('en'));if(navigator.language&&!navigator.language.toLowerCase().startsWith('ja'))setLanguage('en');
+function selectLanguage(lang){
+  setLanguage(lang);
+  const url=new URL(window.location.href);
+  url.searchParams.set('lang',lang);
+  window.history.replaceState(window.history.state,'',url);
+}
+document.getElementById('ja').addEventListener('click',()=>selectLanguage('ja'));
+document.getElementById('en').addEventListener('click',()=>selectLanguage('en'));
+const requestedLanguage=new URL(window.location.href).searchParams.get('lang');
+setLanguage(requestedLanguage==='ja'||requestedLanguage==='en'
+  ? requestedLanguage
+  : (navigator.language&&!navigator.language.toLowerCase().startsWith('ja')?'en':'ja'));
 
 document.addEventListener('click',event=>{const link=event.target.closest('a[data-video-time]');if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;const player=document.getElementById('tutorial-player');if(!player)return;event.preventDefault();player.src='https://www.youtube-nocookie.com/embed/Pug9WZuosRE?start='+Number(link.dataset.videoTime)+'&autoplay=1';player.parentElement.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 </script>
